@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{if $d.ID}}Edit type{{else}}New type{{end}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input $d.F "code" "Code" "text" "required" "maxlength=20"}}{{input $d.F "name" "Name" "text" "required" "maxlength=100"}}{{choose $d.F "kind" "Kind" $d.Kinds "required"}}{{input $d.F "life" "Years of depreciation" "number" "min=0" "max=50"}}{{input $d.F "service" "Months between services (0 = none)" "number" "min=0" "max=120"}}{{input $d.F "target" "Cases of your goods one asset should sell in a month" "number" "min=0" "step=any"}}</div>{{checkbox $d.F "cools" "It cools: ask for the temperature at a check"}}{{input $d.F "max_temp" "Highest temperature allowed in °C" "number" "step=any" "min=-60" "max=60"}}{{checkbox $d.F "active" "Active"}}
+<p class="hint">Take the highest temperature from the label of your products or from your food safety plan.</p>
+<button type="submit">Save</button> <a class="button ghost" href="/types">Cancel</a></form>
+{{end}}

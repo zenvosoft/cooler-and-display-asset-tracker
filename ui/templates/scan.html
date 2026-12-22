@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Scan a tag</h1>
+{{formerror .D}}
+<form method="get" class="card"><div class="form-grid"><div class="field"><label for="tag">Tag</label><input id="tag" name="tag" value="{{.D.Get "tag"}}" required maxlength="20" autocomplete="off" autocapitalize="characters" autofocus></div></div>
+<button type="submit">Open the asset</button>{{if can $ "operator"}} <button type="submit" name="to" value="check" class="ghost">Check it now</button>{{end}}
+<p class="hint">A USB or Bluetooth scanner types the tag and presses Enter. Without a scanner, type the text below the barcode.</p></form>
+{{end}}

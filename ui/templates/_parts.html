@@ -1,0 +1,17 @@
+{{define "place"}}{{if eq . "outlet"}}{{badge "good" "In a shop"}}{{else if eq . "depot"}}{{badge "info" "In a depot"}}{{else if eq . "transit"}}{{badge "warn" "In transit"}}{{else if eq . "missing"}}{{badge "bad" "Missing"}}{{else}}{{badge "muted" "Scrapped"}}{{end}}{{end}}
+
+{{define "movestate"}}{{if eq .Status "planned"}}{{badge "info" "Planned"}}{{else if eq .Status "loaded"}}{{badge "warn" "Loaded"}}{{else if eq .Status "done"}}{{badge "good" "Done"}}{{else if eq .Status "failed"}}{{badge "bad" "Failed"}}{{else}}{{badge "muted" "Cancelled"}}{{end}}{{if .Late}} {{badge "bad" "Late"}}{{end}}{{end}}
+
+{{define "repairstate"}}{{if eq .Status "open"}}{{badge "warn" "Open"}}{{else if eq .Status "working"}}{{badge "info" "In work"}}{{else if eq .Status "done"}}{{badge "good" "Done"}}{{else}}{{badge "muted" "Cancelled"}}{{end}}{{end}}
+
+{{define "condition"}}{{if eq . "Damaged"}}{{badge "warn" .}}{{else if eq . "Not usable"}}{{badge "bad" .}}{{else}}{{.}}{{end}}{{end}}
+
+{{define "finding"}}{{if eq .Result "seen"}}{{badge "good" "Seen"}}{{else if eq .Result "elsewhere"}}{{badge "warn" "In another shop"}}{{else}}{{badge "bad" "Not found"}}{{end}}{{if ne .Result "not found"}}{{if not .Working}} {{badge "bad" "Not working"}}{{end}}{{if .HasTemp}} {{num .Temp}} °C{{if .Warm}} {{badge "bad" "Too warm"}}{{end}}{{end}}{{if .HasOwn}} {{num .Own}}% own goods{{if .Foreign}} {{badge "warn" "Foreign goods"}}{{end}}{{end}}{{end}}{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History ({{len .}})</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}

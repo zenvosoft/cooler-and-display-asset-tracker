@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{if $d.ID}}Edit shop{{else}}New shop{{end}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input $d.F "code" "Customer code" "text" "required" "maxlength=20"}}{{input $d.F "name" "Name" "text" "required" "maxlength=120"}}{{input $d.F "address" "Address" "text" "maxlength=200"}}{{input $d.F "area" "Area or sales route" "text" "maxlength=60"}}{{input $d.F "contact" "Contact person" "text" "maxlength=100"}}{{input $d.F "phone" "Phone" "tel" "maxlength=40"}}{{input $d.F "closes" "Closes or changes owner on" "date"}}</div>{{checkbox $d.F "active" "Active"}}
+<p class="hint">Equipment is often lost when a shop closes. Enter the day as soon as you hear about it, and the overview asks to collect the assets.</p>
+<button type="submit">Save</button> <a class="button ghost" href="{{if $d.ID}}/shops/{{$d.ID}}{{else}}/shops{{end}}">Cancel</a></form>
+{{end}}

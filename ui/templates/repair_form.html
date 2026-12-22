@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<h1>Report a fault of {{$d.Asset.Tag}}</h1><p class="lead">{{$d.Asset.Type.Name}}, {{$d.Asset.Where}}</p>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{choose $d.F "problem" "Problem" $d.Options "required"}}</div>{{textarea $d.F "detail" "What happens (no names of people)"}}{{checkbox $d.F "urgent" "Urgent: goods may spoil or people may get hurt"}}
+<button type="submit">Open a repair</button> <a class="button ghost" href="/equipment/{{$d.Asset.ID}}">Cancel</a></form>
+{{end}}

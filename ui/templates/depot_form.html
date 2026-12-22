@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{if $d.ID}}Edit depot{{else}}New depot{{end}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input $d.F "code" "Code" "text" "required" "maxlength=20"}}{{input $d.F "name" "Name" "text" "required" "maxlength=100"}}</div>{{checkbox $d.F "workshop" "This is a workshop"}}{{checkbox $d.F "active" "Active"}}
+<button type="submit">Save</button> <a class="button ghost" href="/types">Cancel</a></form>
+{{end}}

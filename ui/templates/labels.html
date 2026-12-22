@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head noprint"><h1>Labels</h1><div class="actions"><a class="button ghost" href="/equipment{{$d.Query}}">Back to the list</a><button type="button" data-print>Print</button></div></div>
+<p class="hint noprint">Labels for the assets of your filter: {{$d.Count}}, with 60 on a page. Each is 90 × 40 mm. Print at 100% and test one with your scanner before you print them all.</p>
+<div class="labels">{{range $d.Rows}}<div class="label"><small>{{if $d.Settings.Company}}Property of {{$d.Settings.Company}}{{else}}{{.Type.Kind}}{{end}}</small>{{.Barcode}}<strong>{{.Tag}}</strong><small>{{.Type.Name}}{{if $d.Settings.Contact}} · {{$d.Settings.Contact}}{{end}}</small></div>{{else}}<p class="empty">No assets found.</p>{{end}}</div>
+{{pager $d.Pager}}
+{{end}}

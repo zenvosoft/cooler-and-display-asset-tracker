@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}{{$m := .D.Move}}
+<div class="page-head noprint"><h1>Handover note</h1><div class="actions"><a class="button ghost" href="/moves/{{$m.ID}}">Back</a><button type="button" data-print>Print</button></div></div>
+<section class="card sheet"><h2>Handover note {{$m.Number}}</h2><p><strong>{{$d.Settings.Company}}</strong>{{if $d.Settings.Contact}}<br>{{$d.Settings.Contact}}{{end}}</p>
+<dl class="facts"><dt>Equipment</dt><dd>{{$d.Type.Name}} ({{$d.Type.Kind}})</dd><dt>Tag</dt><dd>{{$d.Asset.Tag}}</dd><dt>Serial number</dt><dd>{{if $d.Asset.Serial}}{{$d.Asset.Serial}}{{else}}–{{end}}</dd><dt>From</dt><dd>{{$d.FromName}}</dd><dt>To</dt><dd>{{$d.ToName}}</dd><dt>Address of the shop</dt><dd>{{if $d.Shop.Address}}{{$d.Shop.Address}}{{else}}–{{end}}</dd><dt>Day</dt><dd>{{$m.On.Text}}</dd><dt>Agreement</dt><dd>{{if $m.Agreement}}{{$m.Agreement}}{{else}}________________{{end}}</dd><dt>Condition</dt><dd>{{if $m.Condition}}{{$m.Condition}}{{else}}________________{{end}}</dd></dl>
+{{if $d.Settings.Terms}}<p class="prose">{{$d.Settings.Terms}}</p>{{end}}
+<div class="sign"><div>Handed over: date, name, signature</div><div>Received: date, name, signature</div></div></section>
+{{end}}

@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Settings</h1>
+{{formerror .D}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D "company" "Owner of the equipment" "text" "required" "maxlength=120"}}{{input .D "contact" "Phone or e-mail on labels and notes" "text" "maxlength=200"}}{{input .D "currency" "Currency" "text" "required" "maxlength=3"}}{{input .D "check_days" "Days until an asset in a shop must be seen again" "number" "required" "min=1"}}{{input .D "own_share" "Own goods expected in it, in %" "number" "required" "min=0" "max=100" "step=any"}}{{input .D "repair_days" "A repair takes too long after this many days" "number" "required" "min=1"}}</div>{{textarea .D "terms" "Text on the handover note"}}
+<p class="hint">The text on the note is yours. Have your loan terms checked by a lawyer, for example who pays for damage and which goods may be in the cooler. Rules that allow only your own goods are restricted in some countries.</p>
+<button type="submit">Save</button></form>
+{{end}}

@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<h1>Move {{$d.Asset.Tag}}</h1><p class="lead">{{$d.Asset.Type.Name}}, now in {{$d.Asset.Where}}</p>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{choose $d.F "to" "Destination" $d.Options "required"}}{{input $d.F "on" "Day" "date" "required"}}{{input $d.F "carrier" "Carrier or driver" "text" "maxlength=100"}}{{input $d.F "reason" "Reason" "text" "maxlength=300" "placeholder=New listing"}}</div>
+<button type="submit">Plan the move</button> <a class="button ghost" href="/equipment/{{$d.Asset.ID}}">Cancel</a></form>
+{{end}}

@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}{{$a := .D.Asset}}
+<h1>Check {{$a.Tag}}</h1><p class="lead">{{$a.Type.Name}}{{if $a.Serial}}, serial {{$a.Serial}}{{end}}. On record: {{$a.Where}}</p>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{choose $d.F "outlet_id" "Shop where you are" $d.Options "required"}}<div class="field"><label for="result">Result</label><select id="result" name="result"><option value="seen">I see the asset</option><option value="not found"{{if eq ($d.F.Get "result") "not found"}} selected{{end}}>It is not here</option></select></div>{{choose $d.F "condition" "Condition" $d.More}}{{if $a.Type.Cools}}{{input $d.F "temp" (printf "Temperature in °C (at most %g)" $a.Type.MaxTemp) "number" "step=any" "min=-60" "max=60"}}{{end}}{{input $d.F "own" "Own goods in it, in %" "number" "step=any" "min=0" "max=100"}}</div>{{checkbox $d.F "working" "It works"}}{{textarea $d.F "note" "Note (no names of people)"}}
+<p class="hint">If it does not work or is too warm, a repair is opened. If it stands in another shop than on record, or is not there, a manager decides.</p>
+<button type="submit">Store the check</button> <a class="button ghost" href="/equipment/{{$a.ID}}">Cancel</a></form>
+{{end}}

@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{if $d.ID}}Edit asset{{else}}New asset{{end}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input $d.F "tag" "Tag (2 to 16 letters, digits, hyphens)" "text" "required" "maxlength=16"}}{{choose $d.F "type_id" "Type" $d.Types "required"}}{{if not $d.ID}}{{choose $d.F "to" "Where it stands now" $d.Places "required"}}{{end}}{{input $d.F "serial" "Serial number" "text" "maxlength=60"}}{{input $d.F "bought" "Bought on" "date"}}{{input $d.F "price" "Price" "number" "min=0" "step=any"}}{{choose $d.F "condition" "Condition" $d.Conditions "required"}}{{input $d.F "serviced" "Last service" "date"}}</div>{{textarea $d.F "note" "Note"}}
+{{if $d.ID}}<p class="hint">The place changes only through moves, checks and repairs. If you change the tag, print a new label.</p>{{end}}
+<button type="submit">Save</button> <a class="button ghost" href="{{if $d.ID}}/equipment/{{$d.ID}}{{else}}/equipment{{end}}">Cancel</a></form>
+{{end}}

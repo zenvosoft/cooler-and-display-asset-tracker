@@ -1,0 +1,7 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{$d.Title}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card" enctype="multipart/form-data">{{csrf $}}<div class="field"><label for="file">CSV file</label><input id="file" name="file" type="file" accept=".csv,.txt,text/csv"></div>{{textarea $d.F "data" "Or paste the lines"}}
+<p class="hint">The first line names the columns: {{join $d.Columns ", "}}. {{$d.Hint}} If one line is wrong, nothing is imported.</p>
+<button type="submit">Import</button> <a class="button ghost" href="{{$d.Back}}">Cancel</a></form>
+{{end}}

@@ -1,0 +1,38 @@
+/* Styles specific to the asset tracker. */
+.lead{color:var(--muted);margin:0 0 1rem}
+.where{font-size:1.25rem;font-weight:600;margin:0 0 1rem}
+.where small{color:var(--muted);font-weight:400;font-size:.95rem}
+.start{margin:0;padding-left:1.25rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.notice.bad{background:var(--bad-bg);color:var(--bad)}
+.notice a{color:inherit}
+.stat a{color:inherit;text-decoration:none}
+.stat a:hover{text-decoration:underline}
+td small{color:var(--muted)}
+.tag{white-space:nowrap}
+.prose{white-space:pre-wrap}
+summary{cursor:pointer;font-weight:600}
+details.card>.table-wrap{margin-top:1rem}
+.filters .check{margin:0 0 .55rem}
+.barcode{display:block;width:100%;height:14mm;fill:#000;background:#fff}
+.tagline{max-width:70mm;margin-top:1rem}
+.labels{display:flex;flex-wrap:wrap;gap:3mm}
+.label{width:90mm;height:40mm;box-sizing:border-box;padding:3mm;border:1px dashed var(--line);background:#fff;color:#000;text-align:center;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;break-inside:avoid}
+.label strong{font-size:1.2rem;letter-spacing:.1em;line-height:1.2}
+.label small{font-size:.75rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet{max-width:48rem}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:5rem}
+.sign div{border-top:1px solid var(--text);padding-top:.4rem;font-size:.9rem}
+@media (max-width:500px){
+.opt{display:none}
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.filters .field,.filters .field input,.filters .field select{width:100%!important}
+th,td{padding:.5rem}
+.label{width:100%;height:auto;gap:1mm}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+.bar{grid-template-columns:1fr max-content}
+.bar-track{grid-column:1/-1;grid-row:2}
+}
+@media print{.noprint,form.filters,details,.pager{display:none!important}.sheet{border:0;padding:0;max-width:none}.label{border-color:#bbb}*{print-color-adjust:exact}}
